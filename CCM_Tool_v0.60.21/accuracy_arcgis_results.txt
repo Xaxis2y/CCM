@@ -1,0 +1,65 @@
+ArcGIS 3.8.1
+START arcpy_smoke_test_step2.py
+================================================================
+  CCM v0.60.21 — Step 2 arcpy smoke test (Generate Mobility Map)
+================================================================
+Scratch project: C:\Users\Son\AppData\Local\Temp\ArcGISProTemp31592\ccm_smoke_1unguk5g
+  PASS  ccm_project.json written
+
+RCI table source: soil_rci.csv
+  PASS  build_speed_surface() ran
+  PASS  output FC exists
+  PASS  field Mobility
+  PASS  field SpeedKMH
+  PASS  field F1_slope
+  PASS  field F2_vegetation
+  PASS  field F3_veg_spacing
+  PASS  field F4_soil_dry
+  PASS  field F5_soil_wet
+  PASS  field F_hydro
+
+  Class counts: {'GO': 2, 'RESTRICTED': 0, 'NO GO': 7};  max speed 66.5 km/h
+  PASS  has GO polygons
+  PASS  has NO GO polygons (water / blocking veg / wet peat)
+  PASS  water cells are NO GO
+  PASS  probability zero for water and blocking stems
+  PASS  speeds within vehicle max
+  PASS  config updated with mobility_map_fc
+  PASS  last_vehicles records TestTank
+  PASS  weather-override run
+
+================================================================
+  SMOKE TEST PASSED — 19 checks OK
+  Inspect results in: C:\Users\Son\AppData\Local\Temp\ArcGISProTemp31592\ccm_smoke_1unguk5g\CCM_Project.gdb
+================================================================
+RESULT arcpy_smoke_test_step2.py PASS
+START arcpy_smoke_test_step3.py
+================================================================
+  CCM v0.60.21 — Step 3 arcpy smoke test (Advanced Analysis)
+================================================================
+Scratch project: C:\Users\Son\AppData\Local\Temp\ArcGISProTemp31592\ccm_smoke_step3_km34gi7i
+  PASS  fixtures built
+  PASS  both Step 2 speed surfaces built
+
+Isochrone / route start point : 0.000451N 79.488296W
+Route end point               : 0.002255N 79.486504W
+  PASS  Step 3 execute() ran (all 5 analyses enabled)
+  PASS  A. Reason Map: NO_GO_REASON field added
+  PASS  A. Reason Map: RESTRICT_CODE field added
+  PASS  B. Isochrone: output FC exists
+  PASS  B. Isochrone: TIME_BAND field present
+  PASS  B. Isochrone: has at least one ring
+  INFO  B. Isochrone: produced via Spatial Analyst path (DistanceAccumulation)  
+  PASS  C. Vehicle Compare: output FC exists
+  PASS  C. Vehicle Compare: COMPARE_RESULT field present
+  PASS  C. Vehicle Compare: values are all valid categories
+  PASS  D. Obstacle Detection: output FC exists
+  INFO  D. Obstacle Detection: feature count  count=1
+  PASS  E. Waypoint Routing: route FC exists with geometry
+
+================================================================
+  SMOKE TEST PASSED — 13 checks OK (2 informational note(s))
+  Inspect results in: C:\Users\Son\AppData\Local\Temp\ArcGISProTemp31592\ccm_smoke_step3_km34gi7i\CCM_Project.gdb
+================================================================
+RESULT arcpy_smoke_test_step3.py PASS
+SUITE FINISHED

@@ -1,0 +1,1 @@
+PASS real ArcPy centroid tuple and offline wet grid assignment; local wet reproduces global wet speeds.
